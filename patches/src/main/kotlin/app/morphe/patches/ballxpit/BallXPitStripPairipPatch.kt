@@ -111,10 +111,11 @@ private val stripPairipVmStubPatch = bytecodePatch(
 ) {
     compatibleWith(Constants.BALL_X_PIT_COMPATIBILITY)
     execute {
-        // <clinit> loads the library and initializes the VM.
+        // <clinit> loads the library and initializes the VM (void return).
         VmRunnerClinitFingerprint.methodOrNull?.returnEarly()
-        // invoke(String, Object[]) is the entry point for every VM program call.
-        VmRunnerInvokeFingerprint.methodOrNull?.returnEarly()
+        // invoke(String, Object[]) returns Object -> returnEarly(null) returns null,
+        // so VM programs receive null instead of executing.
+        VmRunnerInvokeFingerprint.methodOrNull?.returnEarly(null as Void?)
     }
 }
 
