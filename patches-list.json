@@ -3,6 +3,60 @@
   "version": "1.2.9",
   "patches": [
     {
+      "name": "Pairip license bypass",
+      "description": "Skips the Pairip signature/license check at startup. Only needed when sideloading with a custom signing key.",
+      "default": false,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.devolverdigital.ballxpit",
+          "name": "BALL x PIT",
+          "description": "Download 1.308: https://apkpure.com/ball-x-pit/com.devolverdigital.ballxpit/download/1.308",
+          "apkFileType": "XAPK",
+          "appIconColor": "#8DD6CE",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.308",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Download 1.308: https://apkpure.com/ball-x-pit/com.devolverdigital.ballxpit/download/1.308"
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
+      "name": "Unlock full game (IAP)",
+      "description": "Unlocks the full game without in-app purchases. Consumables still require purchase.",
+      "default": true,
+      "category": null,
+      "compatiblePackages": [
+        {
+          "packageName": "com.devolverdigital.ballxpit",
+          "name": "BALL x PIT",
+          "description": "Download 1.308: https://apkpure.com/ball-x-pit/com.devolverdigital.ballxpit/download/1.308",
+          "apkFileType": "XAPK",
+          "appIconColor": "#8DD6CE",
+          "signatures": null,
+          "formFactor": "MOBILE",
+          "targets": [
+            {
+              "version": "1.308",
+              "versionCodes": null,
+              "isExperimental": false,
+              "minSdk": null,
+              "description": "Download 1.308: https://apkpure.com/ball-x-pit/com.devolverdigital.ballxpit/download/1.308"
+            }
+          ]
+        }
+      ],
+      "options": []
+    },
+    {
       "name": "[Experimental] Ad-free",
       "description": "Removes ads. Rewarded ads still grant their reward without playing.",
       "default": true,

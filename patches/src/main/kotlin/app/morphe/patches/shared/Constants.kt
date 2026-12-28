@@ -36,4 +36,32 @@ object Constants {
             )
         )
     )
+
+    // Exact build BALL x PIT patches were developed and verified against: 1.308 (versionCode 308).
+    // Surfaced in the app's source/import dialog so the user downloads the build the fingerprints
+    // expect. APKPure serves this as an XAPK (base.apk + config.arm64_v8a.apk + UnityDataAssetPack).
+    val BALL_X_PIT_APK_DOWNLOAD_GUIDANCE =
+        "Download 1.308: https://apkpure" +
+        ".com/ball-x-pit/com.devolverdigital.ballxpit/download/1.308"
+
+    val BALL_X_PIT_COMPATIBILITY = Compatibility(
+        // App name as it appears in the Android launcher.
+        name = "BALL x PIT",
+        packageName = "com.devolverdigital.ballxpit",
+        // Surfaced to the user in the app's source/import dialog so the exact build to download
+        // is spelled out. This file on APKPure is an XAPK (base + abi split + Unity data asset pack).
+        description = BALL_X_PIT_APK_DOWNLOAD_GUIDANCE,
+        // This file on APKPure is an XAPK (base.apk + config.arm64_v8a.apk + UnityDataAssetPack.apk).
+        apkFileType = ApkFileType.XAPK,
+        // Primary pale cyan/turquoise of the BALL x PIT skull icon (from pixel census).
+        appIconColor = 0x8DD6CE,
+        targets = listOf(
+            // The exact version we developed and verified against; the description pushes this
+            // specific build so the fingerprint matches the APK the user downloads.
+            AppTarget(
+                version = "1.308",
+                description = BALL_X_PIT_APK_DOWNLOAD_GUIDANCE
+            )
+        )
+    )
 }
