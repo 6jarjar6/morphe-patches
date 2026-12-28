@@ -26,8 +26,8 @@ import java.util.logging.Logger
  */
 val ballXPitPairipBypass = bytecodePatch(
     name = "Pairip license bypass",
-    description = "Skips the Pairip signature/license check at startup. Only needed when sideloading with a custom signing key.",
-    default = false
+    description = "Skips the Pairip signature/license check at startup. Needed when sideloading, because the Play licensing check otherwise shows a \"Get this game from Play\" paywall.",
+    default = true
 ) {
     compatibleWith(Constants.BALL_X_PIT_COMPATIBILITY)
 
