@@ -79,15 +79,15 @@ val ballXPitPairipBypass = bytecodePatch(
             applied += "LicenseClient.scheduleAppShutdown"
         }
 
-        // --- Signature allowlist + VM dispatcher ---
+        // --- Signature allowlist ---
         PairipSignatureCheckVerifyIntegrityFingerprint.methodOrNull?.let {
             it.returnEarly()
             applied += "SignatureCheck.verifyIntegrity"
         }
-        PairipStartupLauncherLaunchFingerprint.methodOrNull?.let {
-            it.returnEarly()
-            applied += "StartupLauncher.launch"
-        }
+        // NOTE: StartupLauncher.launch() is NOT no-op'd. The encrypted VM program
+        // (assets/DXd03R4TUmyrSeBc) does critical initialization beyond licensing —
+        // blocking it causes an immediate crash. We let it run but block the paywall
+        // paths above so the licensing check cannot fire the Play Store UI.
 
         if (applied.isEmpty()) {
             logger.warning(
