@@ -205,7 +205,10 @@ object PairipSignatureCheckVerifyIntegrityFingerprint : Fingerprint(
 /**
  * StartupLauncher.launch() — the Pairip VM dispatcher that hands the encrypted
  * startup program (assets/DXd03R4TUmyrSeBc) to VMRunner.invoke, run from the
- * Application's static initializer. No-op.
+ * Application's static initializer.
+ *
+ * NOT no-op'd: blocking it crashes the game immediately (the VM does critical
+ * initialization). Left running; the paywall paths below are what stop it.
  */
 object PairipStartupLauncherLaunchFingerprint : Fingerprint(
     definingClass = "Lcom/pairip/StartupLauncher;",
@@ -213,4 +216,116 @@ object PairipStartupLauncherLaunchFingerprint : Fingerprint(
     isStatic = true,
     returnType = "V",
     parameters = listOf()
+)
+
+// ---- Additional hooks ported from the pairipfix LSPosed module ----
+
+/**
+ * LicenseClient.performLocalInstallerCheck() -> boolean — fails when the app
+ * was not installed from the Play Store, which drives the paywall path.
+ * Forced to true ("local check passed").
+ */
+object PairipLocalInstallerCheckFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseClient;",
+    name = "performLocalInstallerCheck",
+    isStatic = false,
+    returnType = "Z",
+    parameters = listOf()
+)
+
+/**
+ * SignatureCheck.verifySignatureMatches(String) -> boolean — signature
+ * allowlist comparison. Forced to true so any resigned install matches.
+ */
+object PairipVerifySignatureMatchesFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/SignatureCheck;",
+    name = "verifySignatureMatches",
+    isStatic = false,
+    returnType = "Z",
+    parameters = listOf("Ljava/lang/String;")
+)
+
+/**
+ * LicenseClient.handleError(LicenseCheckException) — central error handler that
+ * routes failed checks to the paywall/error dialog. No-op.
+ */
+object PairipHandleErrorFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseClient;",
+    name = "handleError",
+    isStatic = false,
+    returnType = "V",
+    parameters = listOf("Lcom/pairip/licensecheck/LicenseCheckException;")
+)
+
+/**
+ * LicenseActivity.closeApp() — Pairip's own app-kill screen. No-op.
+ */
+object PairipLicenseActivityCloseAppFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseActivity;",
+    name = "closeApp",
+    isStatic = false,
+    returnType = "V",
+    parameters = listOf()
+)
+
+/**
+ * LicenseActivity.exitApp() — Pairip's own exit screen. No-op.
+ */
+object PairipLicenseActivityExitAppFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseActivity;",
+    name = "exitApp",
+    isStatic = false,
+    returnType = "V",
+    parameters = listOf()
+)
+
+/**
+ * LicenseActivity.showErrorDialog() — Pairip's error dialog. No-op.
+ */
+object PairipLicenseActivityShowErrorDialogFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseActivity;",
+    name = "showErrorDialog",
+    isStatic = false,
+    returnType = "V",
+    parameters = listOf()
+)
+
+/**
+ * LicenseActivity.logAndShowErrorDialog(String) — error dialog variant. No-op.
+ */
+object PairipLicenseActivityLogAndShowErrorDialogFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseActivity;",
+    name = "logAndShowErrorDialog",
+    isStatic = false,
+    returnType = "V",
+    parameters = listOf("Ljava/lang/String;")
+)
+
+/**
+ * LicenseResponseHelper.getRepeatedCheckMetadata(Bundle) — builds metadata for
+ * the repeated license check. Forced to null so no repeated check is scheduled.
+ */
+object PairipGetRepeatedCheckMetadataFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseResponseHelper;",
+    name = "getRepeatedCheckMetadata",
+    isStatic = true,
+    returnType = "Lcom/pairip/licensecheck/RepeatedCheckMetadata;",
+    parameters = listOf("Landroid/os/Bundle;")
+)
+
+/**
+ * LicenseResponseHelper.verifySignature(String, String, String, PublicKey) —
+ * verifies the licensing server response signature. No-op.
+ */
+object PairipResponseHelperVerifySignatureFingerprint : Fingerprint(
+    definingClass = "Lcom/pairip/licensecheck/LicenseResponseHelper;",
+    name = "verifySignature",
+    isStatic = true,
+    returnType = "V",
+    parameters = listOf(
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        "Ljava/lang/String;",
+        "Ljava/security/PublicKey;"
+    )
 )

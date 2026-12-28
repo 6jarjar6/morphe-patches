@@ -84,6 +84,44 @@ val ballXPitPairipBypass = bytecodePatch(
             it.returnEarly()
             applied += "SignatureCheck.verifyIntegrity"
         }
+        PairipVerifySignatureMatchesFingerprint.methodOrNull?.let {
+            it.returnEarly(true)
+            applied += "SignatureCheck.verifySignatureMatches"
+        }
+
+        // --- Installer + error routing (ported from pairipfix) ---
+        PairipLocalInstallerCheckFingerprint.methodOrNull?.let {
+            it.returnEarly(true)
+            applied += "LicenseClient.performLocalInstallerCheck"
+        }
+        PairipHandleErrorFingerprint.methodOrNull?.let {
+            it.returnEarly()
+            applied += "LicenseClient.handleError"
+        }
+        PairipLicenseActivityCloseAppFingerprint.methodOrNull?.let {
+            it.returnEarly()
+            applied += "LicenseActivity.closeApp"
+        }
+        PairipLicenseActivityExitAppFingerprint.methodOrNull?.let {
+            it.returnEarly()
+            applied += "LicenseActivity.exitApp"
+        }
+        PairipLicenseActivityShowErrorDialogFingerprint.methodOrNull?.let {
+            it.returnEarly()
+            applied += "LicenseActivity.showErrorDialog"
+        }
+        PairipLicenseActivityLogAndShowErrorDialogFingerprint.methodOrNull?.let {
+            it.returnEarly()
+            applied += "LicenseActivity.logAndShowErrorDialog"
+        }
+        PairipGetRepeatedCheckMetadataFingerprint.methodOrNull?.let {
+            it.returnEarly(null)
+            applied += "LicenseResponseHelper.getRepeatedCheckMetadata"
+        }
+        PairipResponseHelperVerifySignatureFingerprint.methodOrNull?.let {
+            it.returnEarly()
+            applied += "LicenseResponseHelper.verifySignature"
+        }
         // NOTE: StartupLauncher.launch() is NOT no-op'd. The encrypted VM program
         // (assets/DXd03R4TUmyrSeBc) does critical initialization beyond licensing —
         // blocking it causes an immediate crash. We let it run but block the paywall
